@@ -1,99 +1,154 @@
 # Claude Usage for OpenCode Desktop
 
-Shows your Claude plan's usage limits while a Claude Agent model is selected in the composer.
+See how much of your Claude plan you've used, and when it resets, without leaving OpenCode.
 
-## Settings
+![OpenCode Desktop with Claude usage at the bottom of the sidebar](screenshots/sidebar.png)
 
-**Settings > Claude Usage** has a live preview and five settings. They work the same in every place.
-The plugin's row under **Settings > Extensions > Plugins** has a button that opens it.
+It shows your 5-hour and weekly limits while you have a Claude Agent model selected. The bars turn yellow at 70% and red at 90%.
 
-| Setting | Choices |
-|---|---|
-| **Show in** | Sidebar (default), Pill, Composer, Title bar, Command only |
-| **Size** | Full (default), Compact, Mini |
-| **Limits** | Both (default), Highest only |
-| **Meters** | On (default) or off: the bar, ring or dot beside the numbers |
-| **Color** | Theme accent (default), Green, Blue, Purple, Gray |
-
-- Every color turns yellow from 70% and red from 90%.
-- With meters off, the numbers turn yellow or red instead. The pill's words can't, so its dot comes back.
-- A pill can't be blue, purple or gray, so it uses the theme accent.
-- In the sidebar, the arrow folds the section to one line. Full with Both also lists per-model weekly limits.
-- Click the pill or the composer's meters for every limit in full. Hover the title bar's for reset times.
-- Hover the refresh button to see how old the numbers are.
-- Type `/claude-usage` to show your usage in a card above the composer and refresh it. Type it again or press the cross to close it. It sends nothing to Claude.
-- **Command only** shows nothing until you use `/claude-usage`. Size and Limits are hidden then, because the card always shows every limit in full.
+> [!NOTE]
+> This is an unofficial community plugin. It isn't made, endorsed or supported by Anthropic or OpenCode.
 
 ## Install
 
-Needs OpenCode Desktop 2.6.4 or later, and Claude Code installed and signed in with your Claude plan.
+You need:
 
-Pick one of these. The first two go in `~/.config/opencode/opencode.json` (or `opencode.jsonc`; on Windows, the folder is `%USERPROFILE%\.config\opencode`).
+- OpenCode Desktop 2.6.4 or later
+- [Claude Code](https://code.claude.com/docs), installed and signed in with your Claude plan
 
-**npm.** Updates itself.
+Then:
+
+1. Open your OpenCode config folder.
+   - **Windows:** press `Win + R`, paste `%USERPROFILE%\.config\opencode` and press Enter.
+   - **macOS:** in Finder, press `Cmd + Shift + G`, paste `~/.config/opencode` and press Enter.
+   - **Linux:** open `~/.config/opencode`.
+2. Open `opencode.json` or `opencode.jsonc` in a text editor. If you have neither, create `opencode.json`.
+3. Add the plugin and save:
+
+   ```json
+   {
+     "plugins": ["@jorqensen/opencode-claude-usage@latest"]
+   }
+   ```
+
+   If the file already has settings in it, keep them and add just the `"plugins"` line, with a comma between it and the next setting. If there's already a `"plugins"` list, add the name to that list.
+4. Approve **Claude Usage** when OpenCode Desktop asks.
+5. Open a session and pick a Claude Agent model. Your usage appears at the bottom of the sidebar.
+
+Don't see it? Restart OpenCode Desktop, then check that Claude Usage is turned on in **Settings > Extensions > Plugins**.
+
+The plugin updates itself. To remove it, delete its name from the `"plugins"` list.
+
+<details>
+<summary>Other ways to install</summary>
+
+**From GitHub.** You need Git. In step 3, use this name instead. It updates itself too.
 
 ```json
-{ "plugins": ["@jorqensen/opencode-claude-usage@latest"] }
+{
+  "plugins": ["github:jorqensen/opencode-claude-usage#semver:^0.1.0"]
+}
 ```
 
-**GitHub.** Updates itself when a new version is tagged. Needs Git.
+**By hand.** Choose **Code > Download ZIP** on GitHub and extract it, so that `plugin.toml` ends up at `~/.config/opencode/plugins/claude-usage/plugin.toml`. Then restart OpenCode Desktop. You'll have to repeat this to update.
 
-```json
-{ "plugins": ["github:jorqensen/opencode-claude-usage#semver:^0.1.0"] }
-```
+</details>
 
-**Manual.** Doesn't update itself. Download the ZIP from GitHub (**Code > Download ZIP**) and extract it, or clone the repository, so that `plugin.toml` is at `~/.config/opencode/plugins/claude-usage/plugin.toml`.
+## Choose where it goes
 
-Then approve **Claude Usage** if OpenCode Desktop asks, and open a session that uses a Claude Agent model. If it doesn't show up, restart OpenCode Desktop. It is listed under **Settings > Extensions > Plugins**.
+The sidebar is the default. You can also put it in:
 
-## Where the numbers come from
+**A pill above the message box**
 
-- **Claude's replies.** OpenCode attaches Claude Code's limit report to each finished step. Reading it costs nothing.
-- **Claude Code itself.** Refresh runs your installed `claude` with a `get_usage` request. It sends no prompt and uses no tokens.
-  It also runs by itself when a number is over 30 minutes old, at most once every 30 minutes, except with **Command only**.
+![Usage in a pill above the message box](screenshots/pill.png)
 
-The plugin never reads your Claude login. Its only special permission is `process`, which it uses to run `claude`.
+**The message box**
 
-## If it can't find Claude Code
+![Usage beside the model name in the message box](screenshots/composer.png)
 
-Give its path in `~/.config/opencode/opencode.json`:
+**The title bar**
+
+![Usage in the title bar](screenshots/titlebar.png)
+
+Click the pill or the meters in the message box to see every limit in full. In the title bar, hover to see when each limit resets.
+
+Or keep it hidden and type `/claude-usage` when you want to check. The command works wherever you put the plugin, and it doesn't send a message to Claude.
+
+![The card that /claude-usage opens](screenshots/card.png)
+
+## Settings
+
+Open **Settings > Claude Usage**. The preview at the top changes as you do.
+
+![The Claude Usage settings page](screenshots/settings.png)
+
+| Setting | What you can pick |
+|---|---|
+| **Show in** | Sidebar, Pill, Composer (the message box), Title bar, or Command only |
+| **Size** | Full, Compact or Mini |
+| **Limits** | Both, or only the one you're closest to |
+| **Meters** | Turn the bar, ring or dot beside the numbers on or off |
+| **Color** | Your theme's accent, green, blue, purple or gray. The pill can only be green or the accent color. |
+
+## Questions
+
+### Does checking my usage use any of it up?
+
+No. Claude Code already reports your limits with each reply, and the plugin reads them from there. The refresh button asks Claude Code for the latest numbers without sending a prompt.
+
+When you start OpenCode or switch sessions, the plugin also refreshes numbers that are more than 30 minutes old, unless you've picked **Command only**.
+
+### Can it see my Claude login?
+
+The plugin never reads it. It asks the Claude Code app on your computer, which is already signed in. That's why it needs permission to run other programs (`process`).
+
+### It says it couldn't start Claude Code
+
+First check that Claude Code is installed and that `claude` works in a terminal. If it does, tell the plugin where to find it. Run `where claude` in Command Prompt on Windows, or `which claude` on macOS and Linux, then put that path in your config:
 
 ```json
 {
   "plugins": [
-    { "package": "@jorqensen/opencode-claude-usage@latest", "options": { "claudePath": "/full/path/to/claude" } }
+    {
+      "package": "@jorqensen/opencode-claude-usage@latest",
+      "options": { "claudePath": "/full/path/to/claude" }
+    }
   ]
 }
 ```
 
-`package` is whatever you installed from. For a manual install, move the folder somewhere outside `plugins` and use its path.
+On Windows, write the path with forward slashes, like `C:/Users/you/.local/bin/claude.exe`. If you installed from GitHub, keep that name in `package`. If you installed by hand, move the folder out of `plugins` and use its path.
 
-## Known limits
+### Why are my numbers wrong or missing?
 
-- Both sources are undocumented or marked experimental by Anthropic, so a Claude Code update can break them.
-- If you use several Claude accounts on one OpenCode server, the plugin shows whichever reported last.
-- On a remote OpenCode server, numbers update only after a Claude reply.
+- Anthropic doesn't document these numbers or marks them as experimental, so a Claude Code update can break the plugin. If that happens, [open an issue](https://github.com/jorqensen/opencode-claude-usage/issues).
+- If you use several Claude accounts on one OpenCode server, you'll see whichever one reported last.
+- If OpenCode runs on another computer, the numbers only update after Claude replies.
 
 ## Development
 
-Clone the repository anywhere outside `plugins` and put its path in `plugins` in `opencode.json`.
-There is nothing to build. After editing a file, press **Reload** in the plugin's row in Settings.
+Clone the repository outside OpenCode's `plugins` folder and add its path to `"plugins"` in your config. There's nothing to build. After editing a file, press **Reload** on the plugin in **Settings > Extensions > Plugins**.
 
-To try it once without installing: `opencode-desktop --plugin-dir /path/to/opencode-claude-usage`
+To try it once without installing it, run `opencode-desktop --plugin-dir /path/to/opencode-claude-usage`.
+
+| File | What's in it |
+|---|---|
+| `init.ts` | The settings page, the places it shows in, and refreshing |
+| `view.ts` | Everything it draws, and the colors |
+| `usage.ts` | Reading and formatting the numbers, including the yellow and red levels |
+| `plugin.toml` | Name, version and permissions |
+| `package.json` | What npm and GitHub installs need |
 
 To release a version:
 
 1. Set the new version in both `package.json` and `plugin.toml`, and commit.
-2. `git tag v0.1.1`, then `git push origin main v0.1.1`. This updates GitHub installs.
-3. `npm publish`. This updates npm installs.
+2. Run `git tag v0.1.1`, then `git push origin main v0.1.1`. This updates GitHub installs.
+3. Run `npm publish`. This updates npm installs.
 
-`^0.1.0` only follows 0.1.x, so change it in the install steps when releasing 0.2.0.
+GitHub installs on `^0.1.0` only get 0.1.x versions, so update that line above when you release 0.2.0.
 
-## Files
+The screenshots come from OpenCode Desktop's demo mode with example numbers.
 
-- `package.json`: what npm and GitHub installs need
-- `plugin.toml`: name, version and permissions
-- `init.ts`: the settings page, the places it shows in and the refresh logic
-- `view.ts`: everything it draws, and the colors to pick from
-- `icons/dot.svg`: the pill's status dot
-- `usage.ts`: parsing and formatting, and the easiest place to change labels or the yellow and red levels
+## License
+
+[MIT](LICENSE)
