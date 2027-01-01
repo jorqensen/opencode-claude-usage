@@ -1,0 +1,20 @@
+id = "claude-usage"
+name = "Claude Usage"
+version = "0.1.0"
+contract = "1.22"
+entry = "init.ts"
+description = "Shows your Claude plan usage in the sidebar, a pill, the composer or the title bar"
+# "process" is only used to ask your own installed Claude Code for its usage numbers.
+capabilities = ["process"]
+
+[[stores]]
+name = "readings"
+
+[[stores]]
+name = "last-ask"
+
+[[stores]]
+name = "settings"
+
+[[stores]]
+name = "folded"

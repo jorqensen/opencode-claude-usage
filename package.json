@@ -1,0 +1,19 @@
+{
+  "name": "@jorqensen/opencode-claude-usage",
+  "version": "0.1.0",
+  "description": "Shows your Claude plan usage in OpenCode Desktop",
+  "keywords": ["opencode", "opencode-plugin", "claude", "usage"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jorqensen/opencode-claude-usage.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    "./gui-experimental": "./plugin.toml"
+  },
+  "files": ["plugin.toml", "init.ts", "usage.ts", "view.ts", "icons"]
+}
