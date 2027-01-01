@@ -11,37 +11,37 @@ It shows your 5-hour and weekly limits while you have a Claude Agent model selec
 
 ## Install
 
-You need:
+You need OpenCode Desktop 2.6.4 or later, and [Claude Code](https://code.claude.com/docs) installed and signed in with your Claude plan.
 
-- OpenCode Desktop 2.6.4 or later
-- [Claude Code](https://code.claude.com/docs), installed and signed in with your Claude plan
+Pick one way to install:
 
-Then:
+| | Good for | Updates itself |
+|---|---|---|
+| [npm](#npm) | Most people | Yes |
+| [AI agent](#ai-agent) | Letting AI do it for you | Yes |
+| [ZIP](#zip) | Not editing any config | No |
+| [GitHub](#github) | Installing without npm (needs Git) | Yes |
 
-1. Open your OpenCode config folder.
-   - **Windows:** press `Win + R`, paste `%USERPROFILE%\.config\opencode` and press Enter.
-   - **macOS:** in Finder, press `Cmd + Shift + G`, paste `~/.config/opencode` and press Enter.
-   - **Linux:** open `~/.config/opencode`.
-2. Open `opencode.json` or `opencode.jsonc` in a text editor. If you have neither, create `opencode.json`.
-3. Add the plugin and save:
+Then [finish in OpenCode](#finish-in-opencode).
 
-   ```json
-   {
-     "plugins": ["@jorqensen/opencode-claude-usage@latest"]
-   }
-   ```
+### npm
 
-   If the file already has settings in it, keep them and add just the `"plugins"` line, with a comma between it and the next setting. If there's already a `"plugins"` list, add the name to that list.
-4. Approve **Claude Usage** when OpenCode Desktop asks.
-5. Open a session and pick a Claude Agent model. Your usage appears at the bottom of the sidebar.
+Open `opencode.json` (or `opencode.jsonc`) in your [config folder](#where-is-my-config-folder), add this and save:
 
-Don't see it? Restart OpenCode Desktop, then check that Claude Usage is turned on in **Settings > Extensions > Plugins**.
+```json
+{
+  "plugins": ["@jorqensen/opencode-claude-usage@latest"]
+}
+```
 
-The plugin updates itself. To remove it, delete its name from the `"plugins"` list.
+If the file doesn't exist, create `opencode.json`. If it already has settings, keep them and add only the `"plugins"` line, or add the name to the `"plugins"` list you have.
 
-### Let an AI agent install it
+### AI agent
 
-Paste this into OpenCode, or any other AI agent that can edit files on your computer:
+Paste this prompt into OpenCode, or any AI agent that can edit files on your computer.
+
+<details>
+<summary>Show the prompt</summary>
 
 ```text
 Install the OpenCode Desktop plugin "@jorqensen/opencode-claude-usage" for me.
@@ -54,10 +54,19 @@ Install the OpenCode Desktop plugin "@jorqensen/opencode-claude-usage" for me.
 Don't change anything else. When you're done, show me what you changed. Then tell me to approve "Claude Usage" if OpenCode Desktop asks, open a session with a Claude Agent model, and restart OpenCode Desktop if my usage doesn't show up in the sidebar.
 ```
 
-<details>
-<summary>Other ways to install</summary>
+</details>
 
-**From GitHub.** You need Git. In step 3, use this name instead. It updates itself too.
+### ZIP
+
+1. [Download claude-usage.zip](https://github.com/jorqensen/opencode-claude-usage/releases/latest/download/claude-usage.zip).
+2. Extract it into the `plugins` folder in your [config folder](#where-is-my-config-folder). Create `plugins` if it isn't there. You should end up with `plugins/claude-usage/plugin.toml`.
+3. Restart OpenCode Desktop.
+
+To update, replace the `claude-usage` folder with the one from the new ZIP.
+
+### GitHub
+
+Follow the [npm](#npm) steps, but use this name:
 
 ```json
 {
@@ -65,9 +74,20 @@ Don't change anything else. When you're done, show me what you changed. Then tel
 }
 ```
 
-**By hand.** [Download claude-usage.zip](https://github.com/jorqensen/opencode-claude-usage/releases/latest/download/claude-usage.zip) and extract it into the `plugins` folder inside your OpenCode config folder. Create `plugins` if it isn't there. `plugin.toml` should end up at `~/.config/opencode/plugins/claude-usage/plugin.toml`. Then restart OpenCode Desktop. To update, download the new ZIP and replace the folder.
+### Finish in OpenCode
 
-</details>
+1. Approve **Claude Usage** if OpenCode Desktop asks.
+2. Open a session and pick a Claude Agent model. Your usage appears at the bottom of the sidebar.
+
+Don't see it? Restart OpenCode Desktop, then check that Claude Usage is turned on in **Settings > Extensions > Plugins**.
+
+To uninstall, remove the plugin from the `"plugins"` list, or delete the `claude-usage` folder if you used the ZIP.
+
+### Where is my config folder?
+
+- **Windows:** press `Win + R`, paste `%USERPROFILE%\.config\opencode` and press Enter.
+- **macOS:** in Finder, press `Cmd + Shift + G`, paste `~/.config/opencode` and press Enter.
+- **Linux:** open `~/.config/opencode`.
 
 ## Choose where it goes
 
@@ -132,7 +152,7 @@ First check that Claude Code is installed and that `claude` works in a terminal.
 }
 ```
 
-On Windows, write the path with forward slashes, like `C:/Users/you/.local/bin/claude.exe`. If you installed from GitHub, keep that name in `package`. If you installed by hand, move the folder out of `plugins` and use its path.
+On Windows, write the path with forward slashes, like `C:/Users/you/.local/bin/claude.exe`. If you installed from GitHub, keep that name in `package`. If you used the ZIP, move the folder out of `plugins` and use its path.
 
 ### Why are my numbers wrong or missing?
 
