@@ -11,6 +11,8 @@ It shows your 5-hour and weekly limits while a Claude Agent model is selected. T
 
 ## Install
 
+This plugin is for the desktop app. It doesn't work in the terminal version of OpenCode (TUI) yet.
+
 You need OpenCode Desktop 2.6.4 or later, and [Claude Code](https://code.claude.com/docs) installed and signed in with your Claude plan.
 
 <details open>
