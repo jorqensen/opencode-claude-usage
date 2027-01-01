@@ -2,7 +2,7 @@
 
 See how much of your Claude plan you've used, and when it resets, without leaving OpenCode.
 
-![OpenCode Desktop with Claude usage at the bottom of the sidebar](screenshots/sidebar.png)
+![OpenCode Desktop with Claude usage at the bottom of the sidebar](https://raw.githubusercontent.com/jorqensen/opencode-claude-usage/main/screenshots/sidebar.png)
 
 It shows your 5-hour and weekly limits while a Claude Agent model is selected. The bars turn yellow at 70% and red at 90%.
 
@@ -91,7 +91,7 @@ Approve **Claude Usage** if OpenCode Desktop asks, then open a session with a Cl
 
 Type `/claude-usage` to check your limits at any time. It doesn't send a message to Claude.
 
-![The card that /claude-usage opens](screenshots/card.png)
+![The card that /claude-usage opens](https://raw.githubusercontent.com/jorqensen/opencode-claude-usage/main/screenshots/card.png)
 
 In **Settings > Claude Usage**, you can change the size and color, or move your usage out of the sidebar.
 
@@ -102,19 +102,19 @@ In **Settings > Claude Usage**, you can change the size and color, or move your 
 
 **Pill.** Click it to see every limit.
 
-![Usage in a pill above the message box](screenshots/pill.png)
+![Usage in a pill above the message box](https://raw.githubusercontent.com/jorqensen/opencode-claude-usage/main/screenshots/pill.png)
 
 **Composer.** Click the meters to see every limit.
 
-![Usage beside the model name in the message box](screenshots/composer.png)
+![Usage beside the model name in the message box](https://raw.githubusercontent.com/jorqensen/opencode-claude-usage/main/screenshots/composer.png)
 
 **Title bar.** Hover to see when each limit resets.
 
-![Usage in the title bar](screenshots/titlebar.png)
+![Usage in the title bar](https://raw.githubusercontent.com/jorqensen/opencode-claude-usage/main/screenshots/titlebar.png)
 
 **Settings.** Pick **Command only** under **Show in** to hide everything except `/claude-usage`.
 
-![The Claude Usage settings page](screenshots/settings.png)
+![The Claude Usage settings page](https://raw.githubusercontent.com/jorqensen/opencode-claude-usage/main/screenshots/settings.png)
 
 </details>
 
@@ -190,7 +190,7 @@ Clone the repository outside OpenCode's `plugins` folder and add its path to `"p
 <br>
 
 1. Set the new version in `package.json` and `plugin.toml`, and commit.
-2. Run `git tag v0.1.1`, then `git push origin main v0.1.1`. This updates GitHub installs, and a GitHub Action creates the release with its ZIP.
+2. Run `git tag -m v0.1.1 v0.1.1`, then `git push origin main v0.1.1`. This updates GitHub installs, and a GitHub Action creates the release with its ZIP.
 3. Run `npm publish`. This updates npm installs.
 
 GitHub installs on `^0.1.0` only get 0.1.x versions, so change that line under Install when you release 0.2.0.
