@@ -65,7 +65,7 @@ Don't change anything else. When you're done, show me what you changed. Then tel
 }
 ```
 
-**By hand.** Choose **Code > Download ZIP** on GitHub and extract it, so that `plugin.toml` ends up at `~/.config/opencode/plugins/claude-usage/plugin.toml`. Then restart OpenCode Desktop. You'll have to repeat this to update.
+**By hand.** [Download claude-usage.zip](https://github.com/jorqensen/opencode-claude-usage/releases/latest/download/claude-usage.zip) and extract it into the `plugins` folder inside your OpenCode config folder. Create `plugins` if it isn't there. `plugin.toml` should end up at `~/.config/opencode/plugins/claude-usage/plugin.toml`. Then restart OpenCode Desktop. To update, download the new ZIP and replace the folder.
 
 </details>
 
@@ -157,7 +157,7 @@ To try it once without installing it, run `opencode-desktop --plugin-dir /path/t
 To release a version:
 
 1. Set the new version in both `package.json` and `plugin.toml`, and commit.
-2. Run `git tag v0.1.1`, then `git push origin main v0.1.1`. This updates GitHub installs.
+2. Run `git tag v0.1.1`, then `git push origin main v0.1.1`. This updates GitHub installs, and a GitHub Action creates the release with its ZIP.
 3. Run `npm publish`. This updates npm installs.
 
 GitHub installs on `^0.1.0` only get 0.1.x versions, so update that line above when you release 0.2.0.

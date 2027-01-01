@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the versions match the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test "$(jq -r .version package.json)" = "$version" || { echo "::error::package.json isn't version $version"; exit 1; }
+          grep -qxF "version = \"$version\"" plugin.toml || { echo "::error::plugin.toml isn't version $version"; exit 1; }
+
+      # npm pack picks the files, so the ZIP always has the same ones as the npm package.
+      - name: Build the ZIP
+        run: |
+          mkdir claude-usage
+          tar -xzf "$(npm pack --silent)" -C claude-usage --strip-components=1
+          zip -r claude-usage.zip claude-usage
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" claude-usage.zip --verify-tag --generate-notes
