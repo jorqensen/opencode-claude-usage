@@ -39,6 +39,21 @@ Don't see it? Restart OpenCode Desktop, then check that Claude Usage is turned o
 
 The plugin updates itself. To remove it, delete its name from the `"plugins"` list.
 
+### Let an AI agent install it
+
+Paste this into OpenCode, or any other AI agent that can edit files on your computer:
+
+```text
+Install the OpenCode Desktop plugin "@jorqensen/opencode-claude-usage" for me.
+
+1. Find my global OpenCode config: opencode.json or opencode.jsonc in ~/.config/opencode (on Windows, %USERPROFILE%\.config\opencode). If neither exists, create opencode.json there.
+2. Add "@jorqensen/opencode-claude-usage@latest" to the "plugins" list, and create the list if it's missing. Keep all my other settings, plugins and comments. If this plugin is already listed, don't add it again.
+3. Read the file again and check that it's still valid.
+4. Run "claude --version" to check that Claude Code is installed. If it isn't, tell me, but don't install it.
+
+Don't change anything else. When you're done, show me what you changed. Then tell me to approve "Claude Usage" if OpenCode Desktop asks, open a session with a Claude Agent model, and restart OpenCode Desktop if my usage doesn't show up in the sidebar.
+```
+
 <details>
 <summary>Other ways to install</summary>
 
